@@ -46,13 +46,8 @@ apt install \
     xorg-dev \
     libgl1-mesa-dev \
     libfreetype6-dev \
-    libxkbcommon-dev
-```
-
-Additional dependency for building under Wayland:
-
-```
-apt install libwayland-dev
+    libxkbcommon-dev \
+    libwayland-dev
 ```
 
 **On RedHat-based, Fedora systems:**
@@ -67,13 +62,8 @@ dnf install \
     libXcursor-devel \
     libXi-devel \
     libxkbcommon-devel \
-    freetype-devel
-```
-
-Additional dependency for building under Wayland:
-
-```
-dnf install wayland-devel
+    freetype-devel \
+    wayland-devel
 ```
 
 ### Dependencies for OpenCL build
@@ -111,7 +101,6 @@ dnf install intel-opencl
 ### Cloning Repository
 ```
 git clone --recursive https://github.com/Postrediori/NeuralField.git
-cd NeuralField
 ```
 
 The `--recursive` option automatically clones the required Git submodules too.
@@ -120,9 +109,10 @@ The `--recursive` option automatically clones the required Git submodules too.
 The program is built with the commands below. CMake requires the directory with the main project's `CMakeLists.txt` file as an argument. Then the CMake creates the build files for the GNU make which build an executable.
 
 ```
-mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release
-make
+cd NeuralField
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+cmake --install build
 ```
 
 ### Additional build options
@@ -134,8 +124,10 @@ The following options are available when running CMake:
 Example usage:
 
 ```
-mkdir build && cd build
-cmake .. -DUSE_OPENMP=OFF -DUSE_OPENCL=ON
+cd NeuralField
+cmake -S . -B build -DUSE_OPENMP=OFF -DUSE_OPENCL=ON
+cmake --build build
+cmake --install build
 ```
 
 ### Running Project
